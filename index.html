@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pyhctsa companion</title>
+<meta name="robots" content="noindex">  <!-- soft launch: unlisted; remove at the public launch -->
+<meta name="description" content="The pyhctsa time-series feature library, method by method: what each method measures, every parameter setting, every output, and how each feature behaves on the 1000×1000 collection of time series.">
+<script>/* dark by default; a saved choice wins */ (() => { let t = null; try { t = localStorage.getItem("hctsa-theme"); } catch (e) {} document.documentElement.dataset.theme = t === "light" ? "light" : "dark"; })();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Atkinson+Hyperlegible:wght@400;700&family=Martian+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" onload="dispatchEvent(new Event('katex-ready'))"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">p</span><span>pyhctsa <em>companion</em></span></a>
+  <nav>
+    <a href="#/families" data-nav="families">Functions</a>
+    <a href="#/map" data-nav="map">Map</a>
+    <a href="#/tags" data-nav="tags">Tags</a>
+    <a href="#/about" data-nav="about">About</a>
+  </nav>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search functions, features and tags…  /" aria-label="Search functions, features and tags" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sr">
+    <div class="sr" id="sr" role="listbox" hidden></div>
+  </div>
+  <button class="icon theme" id="theme" aria-label="Switch to light mode" title="Light / dark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</header>
+<main id="view" aria-live="polite"></main>
+<footer class="site-foot">
+  <span>Developed by <a href="http://www.benfulcher.com/" target="_blank" rel="noopener">Ben Fulcher</a>, <a href="https://dynamicsandneuralsystems.github.io/" target="_blank" rel="noopener">Dynamics and Neural Systems Group</a>, School of Physics, The University of Sydney</span>
+  <span class="foot-ai">Built with Claude Code (Anthropic)</span>
+</footer>
+
+<dialog id="modal" aria-labelledby="m-title" tabindex="-1">
+  <div class="m-head">
+    <div>
+      <div class="m-kicker" id="m-kicker"></div>
+      <h2 id="m-title"></h2>
+      <p class="m-sub" id="m-sub"></p>
+    </div>
+    <div class="m-nav">
+      <button class="icon" id="m-prev" title="Previous feature of this function (←)" aria-label="Previous feature">‹</button>
+      <button class="icon" id="m-next" title="Next feature of this function (→)" aria-label="Next feature">›</button>
+      <button class="icon" id="m-close" title="Close (Esc)" aria-label="Close">×</button>
+    </div>
+  </div>
+  <div id="m-body"></div>
+</dialog>
+<div class="tip" id="tip" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
